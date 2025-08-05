@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
-import random
+import secrets
 
 def generate_customer_data(num_records=1000):
     np.random.seed(42)
@@ -12,7 +12,7 @@ def generate_customer_data(num_records=1000):
         'income': np.random.normal(60000, 20000, num_records),
         'spending_score': np.random.normal(50, 25, num_records),
         'purchase_frequency': np.random.normal(30, 10, num_records),
-        'last_purchase': [(datetime.now() - timedelta(days=random.randint(1, 365))).strftime('%Y-%m-%d') 
+        'last_purchase': [(datetime.now() - timedelta(days=secrets.SystemRandom().randint(1, 365))).strftime('%Y-%m-%d') 
                          for _ in range(num_records)]
     }
     
